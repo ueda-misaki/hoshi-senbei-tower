@@ -68,6 +68,10 @@ dl div:last-child dd { color: var(--rose); }
 @keyframes sway { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
 @media (prefers-reduced-motion: reduce) { #wind > span:first-child { animation: none; } }
 #instructions { text-align: center; font-size: .875rem; margin: 7px 0 2px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 .commentary { display: flex; align-items: center; gap: 12px; margin: 12px 1px 0; }
 .bubble {
   position: relative; flex: 1; min-height: 57px; padding: 5px 11px 6px;

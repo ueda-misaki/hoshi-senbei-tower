@@ -24,6 +24,7 @@ const windText = element('wind-text')
 const impact = element('impact')
 const impactLabel = element('impact-label')
 const meter = element<HTMLMeterElement>('impact-level')
+const aimStatus = element('aim-status')
 const gameOver = element('game-over')
 const reasonEl = element('reason')
 const result = element('result-score')
@@ -83,7 +84,7 @@ retry.addEventListener('pointerup', event => {
   }
 })
 
-let pointer: number | undefined
+let pointer: { id: number, x: number, y: number } | undefined
 function aimAt(clientX: number) {
   const rect = canvas.getBoundingClientRect()
   game.position((clientX - rect.left) * WIDTH / rect.width)
@@ -93,32 +94,38 @@ canvas.addEventListener('pointerdown', event => {
   event.preventDefault()
   audio.unlock()
   aimAt(event.clientX)
-  pointer = event.pointerId
-  canvas.setPointerCapture(pointer)
+  pointer = { id: event.pointerId, x: event.clientX, y: event.clientY }
+  canvas.setPointerCapture(pointer.id)
 })
 canvas.addEventListener('pointermove', event => {
-  if (pointer === event.pointerId) aimAt(event.clientX)
+  if (pointer?.id === event.pointerId) aimAt(event.clientX)
 })
 canvas.addEventListener('pointerup', event => {
-  if (pointer !== event.pointerId) return
+  if (pointer?.id !== event.pointerId) return
+  const dx = Math.abs(event.clientX - pointer.x)
+  const dy = Math.abs(event.clientY - pointer.y)
   pointer = undefined
+  if (dy > 24 && dy > dx) return
   aimAt(event.clientX)
   game.drop()
+  aimStatus.textContent = ''
 })
 for (const type of ['pointercancel', 'lostpointercapture']) {
   canvas.addEventListener(type, event => {
-    if ((event as PointerEvent).pointerId === pointer) pointer = undefined
+    if ((event as PointerEvent).pointerId === pointer?.id) pointer = undefined
   })
 }
 canvas.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault()
-    game.shift(event.key === 'ArrowLeft' ? -7 : 7)
+    const announcement = game.shift(event.key === 'ArrowLeft' ? -7 : 7)
+    if (announcement && aimStatus.textContent !== announcement) aimStatus.textContent = announcement
   } else if (event.key === ' ' || event.key === 'Enter') {
     event.preventDefault()
     if (event.repeat) return
     audio.unlock()
     game.drop()
+    aimStatus.textContent = ''
   }
 })
 
@@ -138,6 +145,7 @@ new ResizeObserver(resize).observe(canvas)
 
 let previous = performance.now()
 let accumulated = 0
+let firstDrawComplete = false
 function tick(time: number) {
   if (!ctx) return
   const delta = Math.min(100, time - previous)
@@ -151,8 +159,11 @@ function tick(time: number) {
     const scale = canvas.width / WIDTH
     ctx.setTransform(scale, 0, 0, scale, 0, 0)
     game.draw(ctx, canvas.height / scale, delta)
+    if (!firstDrawComplete) {
+      Object.assign(window, { senbeiReady: true })
+      firstDrawComplete = true
+    }
   }
   requestAnimationFrame(tick)
 }
 requestAnimationFrame(tick)
-Object.assign(window, { senbeiReady: true })

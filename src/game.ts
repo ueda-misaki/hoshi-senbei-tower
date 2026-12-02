@@ -121,7 +121,18 @@ export class Game {
     if (this.ready) this.aim = Math.max(26, Math.min(WIDTH - 26, x))
   }
 
-  shift(delta: number) { this.position(this.aim + delta) }
+  shift(delta: number) {
+    const previousAim = this.aim
+    this.position(this.aim + delta)
+    if (this.aim === previousAim) return
+
+    const fraction = (this.aim - PLATE_LEFT) / (PLATE_RIGHT - PLATE_LEFT)
+    let zone = '中央'
+    if (fraction < 0 || fraction > 1) zone = '皿の外'
+    else if (fraction < 1 / 3) zone = '皿の左寄り'
+    else if (fraction > 2 / 3) zone = '皿の右寄り'
+    return `${this.piece.name}、${zone}`
+  }
 
   drop() {
     if (!this.ready) return

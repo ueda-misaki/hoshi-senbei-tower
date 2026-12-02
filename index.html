@@ -54,7 +54,7 @@
         <canvas id="game" tabindex="0" aria-label="煎餅を左右に動かして落とす" aria-describedby="instructions"></canvas>
         <div class="field-labels">
           <div id="wind" hidden role="status"><span aria-hidden="true">⚑</span> <span id="wind-text"></span></div>
-          <div id="impact" hidden><span id="impact-label"></span><meter id="impact-level" min="0" max="1" value="0"></meter></div>
+          <div id="impact" hidden><span id="impact-label"></span><meter id="impact-level" aria-labelledby="impact-label" min="0" max="1" value="0"></meter></div>
         </div>
         <div id="game-over" class="overlay" hidden>
           <div class="result">
@@ -65,7 +65,8 @@
           </div>
         </div>
       </div>
-      <p id="instructions">指で左右にすべらせて、離すとぽとん。</p>
+      <p id="instructions">指で左右にすべらせて、離すとぽとん。キーボードなら←・→でねらって、スペースかEnterでぽとん。</p>
+      <p id="aim-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
     </section>
 
     <aside class="commentary">

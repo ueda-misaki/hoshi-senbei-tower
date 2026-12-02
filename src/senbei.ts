@@ -171,6 +171,16 @@ export function drawSky(ctx: CanvasRenderingContext2D, height: number, time: num
   }
 }
 
+function platePath(ctx: CanvasRenderingContext2D, y: number) {
+  const width = PLATE_RIGHT - PLATE_LEFT
+  ctx.beginPath()
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(PLATE_LEFT, y, width, 18, [2, 2, 9, 9])
+  } else {
+    ctx.rect(PLATE_LEFT, y, width, 18)
+  }
+}
+
 export function drawPlate(ctx: CanvasRenderingContext2D, y: number) {
   ctx.fillStyle = '#ebc5cc'
   ctx.fillRect(0, y + 13, WIDTH, 75)
@@ -195,8 +205,7 @@ export function drawPlate(ctx: CanvasRenderingContext2D, y: number) {
   ctx.fillStyle = wood
   ctx.strokeStyle = '#805032'
   ctx.lineWidth = 1.1
-  ctx.beginPath()
-  ctx.roundRect(PLATE_LEFT, y, PLATE_RIGHT - PLATE_LEFT, 18, [2, 2, 9, 9])
+  platePath(ctx, y)
   ctx.fill()
   ctx.stroke()
   ctx.strokeStyle = '#6f3d2e75'
