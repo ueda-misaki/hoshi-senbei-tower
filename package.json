@@ -1,0 +1,13 @@
+{
+  "name": "hoshi-senbei-tower",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": { "matter-js": "0.20.0" },
+  "devDependencies": { "@types/matter-js": "0.19.8", "typescript": "5.9.3", "vite": "6.4.1" }
+}

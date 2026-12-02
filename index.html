@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0e1">
+  <meta property="og:title" content="星煎餅タワー">
+  <meta property="og:description" content="美咲の星煎餅、今日は何センチ積めるかな？">
+  <meta property="og:image" content="./misaki-mascot.webp">
+  <link rel="icon" href="./misaki-mascot.webp">
+  <title>星煎餅タワー</title>
+  <script>
+    (() => {
+      const show = () => {
+        document.getElementById('boot-error').hidden = false
+      }
+      window.addEventListener('error', event => {
+        if (!window.senbeiReady && (event instanceof ErrorEvent || event.target instanceof HTMLScriptElement)) show()
+      }, true)
+      window.addEventListener('unhandledrejection', () => {
+        if (!window.senbeiReady) show()
+      })
+      window.setTimeout(() => { if (!window.senbeiReady) show() }, 5000)
+    })()
+  </script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="title">
+        <img src="./misaki-mascot.webp" alt="" width="64" height="64">
+        <h1>星煎餅タワー</h1>
+      </div>
+      <details class="settings">
+        <summary aria-label="設定" title="設定">⚙</summary>
+        <div class="settings-panel">
+          <label><input id="sound" type="checkbox" checked> 音を鳴らす</label>
+          <label><input id="wind-toggle" type="checkbox" checked> そよ風あり</label>
+        </div>
+      </details>
+    </header>
+
+    <section class="board" aria-label="星煎餅を積む">
+      <div class="scoreboard">
+        <dl>
+          <div><dt>塔の高さ</dt><dd><span id="height">0</span> <small>cm</small></dd></div>
+          <div><dt>積んだ枚数</dt><dd><span id="count">0</span> <small>枚</small></dd></div>
+          <div><dt>最高記録</dt><dd><span id="best">0</span> <small>cm</small></dd></div>
+        </dl>
+        <div class="next"><span>つぎ</span><canvas id="next" width="84" height="84" aria-label="次の煎餅"></canvas></div>
+      </div>
+
+      <div class="playfield">
+        <canvas id="game" tabindex="0" aria-label="煎餅を左右に動かして落とす" aria-describedby="instructions"></canvas>
+        <div class="field-labels">
+          <div id="wind" hidden role="status"><span aria-hidden="true">⚑</span> <span id="wind-text"></span></div>
+          <div id="impact" hidden><span id="impact-label"></span><meter id="impact-level" min="0" max="1" value="0"></meter></div>
+        </div>
+        <div id="game-over" class="overlay" hidden>
+          <div class="result">
+            <h2>おしまいっ</h2>
+            <p id="reason"></p>
+            <p id="result-score"></p>
+            <button id="retry" type="button">もう一枚目から！</button>
+          </div>
+        </div>
+      </div>
+      <p id="instructions">指で左右にすべらせて、離すとぽとん。</p>
+    </section>
+
+    <aside class="commentary">
+      <img src="./misaki-mascot.webp" alt="" width="52" height="52">
+      <div class="bubble"><span>美咲</span><p id="line" aria-live="polite"></p></div>
+    </aside>
+  </main>
+  <div id="boot-error" class="overlay boot" role="alert" hidden>
+    <div class="result"><h2>あれ、まだ生焼けみたい。</h2><p>私、もう一回焼いてみるね。</p><button onclick="location.reload()">焼き直す</button></div>
+  </div>
+  <noscript><div class="overlay boot">JavaScriptをオンにして、私の煎餅を焼いてね。</div></noscript>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
